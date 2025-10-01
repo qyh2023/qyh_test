@@ -34,6 +34,7 @@
 /* USER CODE BEGIN PD */
 int led_state = 0;   // 0红灯, 1绿灯
 int key_last = 0;    // 初始化未按下
+int timer = 0;
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -119,16 +120,34 @@ int main(void)
       }
     }
     key_last = key_now;
-
+		if(timer > 2000000){
+			timer = 0;
+		}
     if (led_state % 2)
     {
-      HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_RESET);
-      HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_SET);
+			if(timer >= 0 && timer <= 1000000){
+					HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_RESET);
+					HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_RESET);
+					timer++;
+			}
+			if(timer > 1000000 && timer <= 2000000){
+					HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_SET);
+					HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_RESET);
+					timer++;
+			}
     }
     else
     {
-      HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_RESET);
-      HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_SET);  //
+      if(timer >= 0 && timer <= 1000000){
+      	HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_RESET);
+      	HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_SET);
+				timer++;
+			}
+			if(timer > 1000000 && timer <= 2000000){
+					HAL_GPIO_WritePin(LEDG_GPIO_Port, LEDG_Pin, GPIO_PIN_RESET);
+					HAL_GPIO_WritePin(LEDR_GPIO_Port, LEDR_Pin, GPIO_PIN_RESET);
+					timer++;
+			}
     }
 
     /* USER CODE END WHILE */
